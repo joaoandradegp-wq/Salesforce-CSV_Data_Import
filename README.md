@@ -34,7 +34,7 @@
       <td>2.0</td>
       <td>PF</td>
       <td>Importação e preparação de dados para PF e PJ</td>
-      <td><a href="https://github.com/joaoandradegp-wq/Salesforce-CSV_Data_Import/releases/download/1.6.3/SF-DataImport_PF-Multi.exe">Clique aqui</a></td>
+      <td><a href="https://github.com/joaoandradegp-wq/Salesforce-CSV_Data_Import/releases/download/2.0/SF-DataImport.exe">Clique aqui</a></td>
     </tr>
     <tr>
       <td>1.1</td>
