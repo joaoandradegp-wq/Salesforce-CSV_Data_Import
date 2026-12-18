@@ -32,7 +32,7 @@
   <tbody>
     <tr>
       <td>2.0</td>
-      <td>PF</td>
+      <td>Salesforce Data Import</td>
       <td>Importação e preparação de dados para PF e PJ</td>
       <td><a href="https://github.com/joaoandradegp-wq/Salesforce-CSV_Data_Import/releases/download/2.0/SF-DataImport.exe">Clique aqui</a></td>
     </tr>
@@ -63,8 +63,8 @@
   <thead>
     <tr>
       <th>Característica</th>
-      <th>👤 PF - Pessoa Física (LIVRE)</th>
-      <th>🏢 PJ - Pessoa Jurídica (FLEET)</th>
+      <th>👤 PF - Pessoa Física</th>
+      <th>🏢 PJ - Pessoa Jurídica</th>
     </tr>
   </thead>
   <tbody>
@@ -110,7 +110,7 @@
     <tr><th>Passo</th><th>Ação</th></tr>
   </thead>
   <tbody>
-    <tr><td>1</td><td>Selecionar o <strong>Produto</strong> (<code>LIVRE</code> para PF ou <code>FLEET</code> para PJ)</td></tr>
+    <tr><td>1</td><td>Selecionar o <strong>Produto</strong> (PF ou PJ)</td></tr>
     <tr><td>2</td><td>Inserir os Account IDs da organização Salesforce (1 por linha)</td></tr>
     <tr><td>3</td><td>Anexar o arquivo Excel (<code>.xlsx</code> ou <code>.xls</code>)</td></tr>
     <tr><td>4</td><td>Clicar em <strong>Processar e Salvar CSV</strong></td></tr>
@@ -138,7 +138,7 @@
 
 <h3>RecordTypeId por produto</h3>
 <table>
-  <thead><tr><th>Objeto</th><th>PF (LIVRE)</th><th>PJ (FLEET)</th></tr></thead>
+  <thead><tr><th>Objeto</th><th>PF</th><th>PJ</th></tr></thead>
   <tbody>
     <tr><td>Account</td><td><code>0125A0000013RxeQAE</code></td><td><code>0125A0000013RibQAE</code></td></tr>
     <tr><td>Contract</td><td><code>012U6000000OTnFIAW</code></td><td><code>012U6000009ru5eIAA</code></td></tr>
@@ -166,7 +166,7 @@
 
 ---
 
-<h2>👤 Módulo Pessoa Física (LIVRE)</h2>
+<h2>👤 Módulo Pessoa Física</h2>
 
 <ul>
   <li>1 Account → 1 Contract / 1 Asset, vinculados pelo <code>AccountId</code> na ordem das linhas.</li>
@@ -177,7 +177,7 @@
 
 ---
 
-<h2>🏢 Módulo Pessoa Jurídica (FLEET)</h2>
+<h2>🏢 Módulo Pessoa Jurídica</h2>
 
 <ul>
   <li>1 Account → N Contracts / N Assets.</li>
