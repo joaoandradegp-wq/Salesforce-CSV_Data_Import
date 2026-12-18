@@ -31,16 +31,10 @@
   </thead>
   <tbody>
     <tr>
-      <td>1.6.3</td>
+      <td>2.0</td>
       <td>PF</td>
-      <td>Importação e preparação de dados para Pessoa Física</td>
+      <td>Importação e preparação de dados para PF e PJ</td>
       <td><a href="https://github.com/joaoandradegp-wq/Salesforce-CSV_Data_Import/releases/download/1.6.3/SF-DataImport_PF-Multi.exe">Clique aqui</a></td>
-    </tr>
-    <tr>
-      <td>1.6.2.1</td>
-      <td>PJ</td>
-      <td>Importação e preparação de dados para Pessoa Jurídica</td>
-      <td><a href="https://github.com/joaoandradegp-wq/Salesforce-CSV_Data_Import/releases/download/1.6.2.1/SF-DataImport_PJ.exe">Clique aqui</a></td>
     </tr>
     <tr>
       <td>1.1</td>
