@@ -62,9 +62,9 @@
 <table>
   <thead>
     <tr>
-      <th>Característica</th>
-      <th>👤 PF - Pessoa Física</th>
-      <th>🏢 PJ - Pessoa Jurídica</th>
+      <th width="20%">Característica</th>
+      <th width="40%">👤 PF - Pessoa Física</th>
+      <th width="40%">🏢 PJ - Pessoa Jurídica</th>
     </tr>
   </thead>
   <tbody>
