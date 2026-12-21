@@ -4,3 +4,4 @@ Contract/log_atualizacoes.txt
 /dist
 *.spec
 /state
+*.exe
