@@ -4,7 +4,7 @@
 
 <p>Ferramenta desktop independente para gerar consultas SOQL a partir de múltiplos IDs ou valores, permitindo selecionar o objeto Salesforce, configurar o campo de filtro e dividir automaticamente as consultas em partes.</p>
 
-<h2>🚀 Como usar</h2>
+<h2>🚀 Como Utilizar</h2>
 <table>
   <thead><tr><th>Passo</th><th>Ação</th></tr></thead>
   <tbody>
@@ -17,7 +17,7 @@
   </tbody>
 </table>
 
-<h2>⚙️ Objetos disponíveis</h2>
+<h2>⚙️ Objetos Disponíveis</h2>
 <table>
   <thead>
     <tr><th>Objeto</th><th>Campos do SELECT</th><th>Campo utilizado no filtro</th></tr>
@@ -61,13 +61,13 @@
   <li>Validação do objeto selecionado, da entrada de valores e do limite configurado.</li>
 </ul>
 
-<h2>📝 Exemplo de consulta - Contract</h2>
+<h2>📝 Exemplo de Consulta - Contract</h2>
 <pre><code>SELECT id, IRIS_CodigoContratoLocavia__c, Status
 FROM Contract
 WHERE IRIS_CodigoContratoLocavia__c IN ('valor1','valor2','valor3')
 ORDER BY CreatedDate DESC</code></pre>
 
-<h2>📝 Exemplo de consulta - Asset</h2>
+<h2>📝 Exemplo de Consulta - Asset</h2>
 <pre><code>SELECT id, IRIS_NomedoAtivo__c, Placa__c
 FROM Asset
 WHERE Placa__c IN ('ABC1234','DEF5678')
