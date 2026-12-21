@@ -1,10 +1,10 @@
-<p><a href="README.md">⬅️ Voltar ao README principal</a></p>
+<p><a href="README.md">⬅️ <b>VOLTAR</b></a></p>
 
 <h1>🔄 Update Contract Database</h1>
 
 <p>Ferramenta independente para preparação de dados do objeto Contract, com tratamento de planilhas, conversão de campos, comparação de execuções anteriores e geração de arquivo para atualização no Salesforce.</p>
 
-<h2>🚀 Como usar</h2>
+<h2>🚀 Como Utilizar</h2>
 <table>
   <thead><tr><th>Passo</th><th>Ação</th></tr></thead>
   <tbody>
@@ -16,7 +16,7 @@
   </tbody>
 </table>
 
-<h2>🔧 De/Para de campos</h2>
+<h2>🔧 De/Para de Campos</h2>
 <table>
   <thead><tr><th>Origem</th><th>Salesforce</th></tr></thead>
   <tbody>
@@ -43,7 +43,7 @@
 
 <p>A aba <code>Salesforce</code> gerada contém os campos <code>id</code>, <code>StartDate</code>, <code>Status</code> e <code>IRIS_DataCancelamento__c</code>.</p>
 
-<h2>📊 Comparação com execução anterior</h2>
+<h2>📊 Comparação com Execução Anterior</h2>
 <p>Quando existe uma execução anterior, os registros são comparados pelo campo <code>id</code>, considerando <code>StartDate</code>, <code>Status</code> e <code>IRIS_DataCancelamento__c</code>.</p>
 
 <p>São apresentados:</p>
@@ -53,8 +53,8 @@
   <li>Registros atualizados.</li>
 </ul>
 
-<h2>📝 Log de execução</h2>
+<h2>📝 Log de Execução</h2>
 <p>As informações são registradas em <code>log_atualizacoes.txt</code>, incluindo data da execução, total de registros, novos registros e registros atualizados.</p>
 
-<h2>📁 Arquivo de saída</h2>
+<h2>📁 Arquivo de Saída</h2>
 <p>O arquivo tratado é salvo no formato <code>DD-MM-AAAA.xlsx</code>.</p>
