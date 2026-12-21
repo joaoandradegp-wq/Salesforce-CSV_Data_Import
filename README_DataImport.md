@@ -6,7 +6,7 @@
 
 ---
 
-<h2>🧭 Comparativo PF × PJ</h2>
+<h2>🧭 Comparativo</h2>
 
 <table>
   <thead>
@@ -52,7 +52,7 @@
 
 ---
 
-<h2>🚀 Como utilizar o Data Import PF/PJ</h2>
+<h2>🚀 Como Utilizar</h2>
 
 <table>
   <thead>
@@ -71,7 +71,7 @@
 
 ---
 
-<h2>⚙️ Regras gerais</h2>
+<h2>⚙️ Regras Gerais</h2>
 
 <ul>
   <li>A planilha precisa ter abas com os nomes <code>Account</code>, <code>Contract</code> e <code>Ativo</code> (busca por nome parcial).</li>
@@ -95,7 +95,7 @@
   </tbody>
 </table>
 
-<h3>🛡️ Validações de campos</h3>
+<h3>🛡️ Validações de Campos</h3>
 <p>Em Contract e Asset, se qualquer linha da coluna for inválida, a coluna inteira é renomeada com prefixo <code>_</code> e deixa de ser importada.</p>
 
 <table>
@@ -115,7 +115,7 @@
 
 ---
 
-<h2>👤 Módulo Pessoa Física</h2>
+<h2>👤 Detalhes do Módulo Pessoa Física</h2>
 
 <ul>
   <li>1 Account → 1 Contract / 1 Asset, vinculados pelo <code>AccountId</code> na ordem das linhas.</li>
@@ -126,7 +126,7 @@
 
 ---
 
-<h2>🏢 Módulo Pessoa Jurídica</h2>
+<h2>🏢 Detalhes do Módulo Pessoa Jurídica</h2>
 
 <ul>
   <li>1 Account → N Contracts / N Assets.</li>
