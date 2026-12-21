@@ -1,4 +1,4 @@
-<p><a href="README.md">⬅️ Voltar ao README principal</a></p>
+<p><a href="README.md">⬅️ <b>VOLTAR</b></a></p>
 
 <h1>🔎 SOQL Generator</h1>
 
