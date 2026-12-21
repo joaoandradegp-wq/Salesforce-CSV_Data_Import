@@ -1,1 +1,0 @@
-pyinstaller --onefile --noconsole --icon=DATA-Update_Contract_Database_PF.ico AUX-Update_Contract_Database_PF.py

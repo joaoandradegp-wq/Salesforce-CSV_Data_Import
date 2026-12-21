@@ -49,7 +49,6 @@ STATUS_MAP = {
 
 SHEET_NAME_PATTERN = re.compile(r"^\d{8}\s*-\s*LIVRE\s*-\s*Dados\s*Contra", re.IGNORECASE)
 
-# Nome do arquivo de saida: DD-MM-AAAA.xlsx
 OUTPUT_NAME_PATTERN = re.compile(r"^(\d{2})-(\d{2})-(\d{4})\.xlsx$", re.IGNORECASE)
 
 LOG_FILENAME = "log_atualizacoes.txt"
@@ -58,7 +57,6 @@ LOG_FILENAME = "log_atualizacoes.txt"
 def get_root_dir():
     """Retorna a pasta onde o programa esta rodando (raiz do programa)."""
     if getattr(sys, "frozen", False):
-        # Executavel gerado (ex: PyInstaller)
         return os.path.dirname(os.path.abspath(sys.executable))
     return os.path.dirname(os.path.abspath(__file__))
 
@@ -82,9 +80,7 @@ def format_date(value):
     if text == "" or text.upper() == "NULL":
         return ""
 
-    # 1) Extrai diretamente a parte da data, ignorando hora/milissegundos/
-    #    qualquer sufixo que venha junto (ex: "2023-02-13 12:00:00.000").
-    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", text)  # AAAA-MM-DD...
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", text)
     if m:
         y, mo, d = (int(g) for g in m.groups())
         try:
@@ -92,7 +88,7 @@ def format_date(value):
         except ValueError:
             pass
 
-    m = re.match(r"^(\d{2})/(\d{2})/(\d{4})", text)  # DD/MM/AAAA...
+    m = re.match(r"^(\d{2})/(\d{2})/(\d{4})", text)
     if m:
         d, mo, y = (int(g) for g in m.groups())
         try:
@@ -100,7 +96,7 @@ def format_date(value):
         except ValueError:
             pass
 
-    m = re.match(r"^(\d{2})-(\d{2})-(\d{4})", text)  # DD-MM-AAAA...
+    m = re.match(r"^(\d{2})-(\d{2})-(\d{4})", text)
     if m:
         d, mo, y = (int(g) for g in m.groups())
         try:
@@ -108,7 +104,6 @@ def format_date(value):
         except ValueError:
             pass
 
-    # 2) Fallback: tenta formatos completos conhecidos (com ou sem hora)
     known_formats = (
         "%d/%m/%Y %H:%M:%S.%f", "%Y-%m-%d %H:%M:%S.%f",
         "%d/%m/%Y %H:%M:%S", "%Y-%m-%d %H:%M:%S",
@@ -120,7 +115,6 @@ def format_date(value):
         except ValueError:
             continue
 
-    # Nao foi possivel interpretar como data - mantem o texto original
     return text
 
 
@@ -178,11 +172,10 @@ def read_and_process_source(ws, progress_callback=None):
 
     data_rows = rows[1:]
     total = len(data_rows)
-    step = max(total // 100, 1)  # atualiza a cada ~1% para nao travar a UI
+    step = max(total // 100, 1)
 
     processed = []
     for i, data_row in enumerate(data_rows, start=1):
-        # ignora linhas totalmente vazias
         if data_row is None or all(v is None for v in data_row):
             if progress_callback and (i % step == 0 or i == total):
                 progress_callback(i / total if total else 1.0)
@@ -228,7 +221,6 @@ def extract_date_from_filename(filename):
 def build_output_filename(source_filename):
     dt = extract_date_from_filename(source_filename)
     if dt is None:
-        # fallback: usa a data de hoje se nao conseguir extrair do nome
         dt = date.today()
     return dt.strftime("%d-%m-%Y") + ".xlsx", dt
 
@@ -368,7 +360,6 @@ def write_salesforce_sheet(wb, processed_rows, progress_callback=None):
         if progress_callback and (i % step == 0 or i == total):
             progress_callback(i / total if total else 1.0)
 
-    # ajusta largura das colunas de forma simples
     for i, header in enumerate(TARGET_HEADERS, start=1):
         col_letter = get_column_letter(i)
         max_len = max(
@@ -389,7 +380,7 @@ def copy_rows_to_clipboard(root, processed_rows):
 
     root.clipboard_clear()
     root.clipboard_append(text)
-    root.update()  # garante que o conteudo fique disponivel na area de transferencia
+    root.update()
 
 
 # ----------------------------------------------------------------------
@@ -565,7 +556,6 @@ class App:
         self.set_progress(95)
 
         # --- Copia para a area de transferencia (95-100%) ---
-        # Apenas os registros novos/atualizados devem ser importados
         copy_rows_to_clipboard(self.root, changed_rows)
         self.log(f"Registros copiados para a area de transferencia (novos + atualizados): {len(changed_rows)}")
         self.set_progress(100)

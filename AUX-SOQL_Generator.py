@@ -7,7 +7,6 @@ import math
 
 versao = "1.1"
 
-# Configuração por objeto: campos do SELECT e campo usado no "IN"
 OBJETOS = {
     "IRIS_Cupom__c": {
         "campos": "id, IRIS_Cupom__c, name",
@@ -108,7 +107,6 @@ def copiar_parte(indice):
     messagebox.showinfo("Copiado", f"SOQL da PARTE {indice+1} copiado!")
 
 def ao_trocar_objeto(event=None):
-    # Atualiza o texto do label e limpa botões antigos (evita copiar SOQL do objeto anterior)
     objeto = combo_objeto.get()
     lbl_ids.config(text=f"Cole os valores de {OBJETOS[objeto]['filtro']}:")
     soql_partes.clear()

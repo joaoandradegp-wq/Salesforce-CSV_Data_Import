@@ -11,7 +11,6 @@ pasta_saida = None
 processado = False
 VERSAO = "1.7.0"
 
-# Diferenças entre os produtos concentradas aqui
 PRODUTOS = {
     "LIVRE": {
         "rt_account": "0125A0000013RxeQAE",
@@ -48,7 +47,6 @@ PRODUTOS = {
 
 TERMOS_VALIDOS = {12, 24, 36, 48}
 
-# Placa antiga (AAA-1234 / AAA1234) ou Mercosul (AAA1B23)
 RE_PLACA = re.compile(r"^[A-Z]{3}-?[0-9]{4}$|^[A-Z]{3}[0-9][A-Z][0-9]{2}$")
 RE_SO_NUMERO = re.compile(r"^[0-9]+$")
 
@@ -336,7 +334,6 @@ def mapear_account_ids_pj(df_account, df_contract, ids):
         return [ids[0]] * n
 
     if "Account.Name" not in df_contract.columns:
-        # sem Account.Name não há como agrupar: mantém a distribuição antiga
         return (ids * (n // len(ids) + 1))[:n]
 
     nomes_contract = [_texto_limpo(v) for v in df_contract["Account.Name"]]
@@ -429,7 +426,6 @@ def processar_planilha():
             "IDExternoAX__c": "_IDExternoAX__c",
             "EndDate": "_EndDate",
             "RecordType.DeveloperName": "_RecordType.DeveloperName",
-            # INSERIDO ABAIXO POR CAUSA DESTES CAMPOS TRAVAREM A ATUALIZAÇÃO, PORÉM VIA UPDATE POSTERIOR SE RESOLVE.
             "IRIS_Codigo_Status_do_Tanque__c": "_IRIS_Codigo_Status_do_Tanque__c",
             "IRIS_Codigo_Situacao_do_Agendamento__c": "_IRIS_Codigo_Situacao_do_Agendamento__c"
         }
@@ -484,7 +480,6 @@ def processar_planilha():
         df_contract.drop(columns=["Id"], inplace=True, errors="ignore")
 
         if prod == "LIVRE":
-            # 1 Account -> 1 Contract (mesma ordem dos IDs)
             if len(df_contract) != len(ids):
                 messagebox.showerror(
                     "Erro",
@@ -493,7 +488,6 @@ def processar_planilha():
                 return
             df_contract["AccountId"] = ids
         else:
-            # 1 Account -> N Contracts (aba Contract na mesma ordem da aba Account)
             try:
                 df_contract["AccountId"] = mapear_account_ids_pj(df_account, df_contract, ids)
             except ValueError as e:
@@ -506,7 +500,6 @@ def processar_planilha():
         df_contract["Status"] = "Draft"
         df_contract["IRIS_Categoria_Contrato__c"] = "2"
 
-        # Novas regras de campos (antes da formatação de datas)
         tratar_contract_term(df_contract, avisos)
         aplicar_regras_de_campos(df_contract, "Contract", avisos)
 
@@ -572,7 +565,6 @@ def processar_planilha():
                     )
                     return
 
-                # O AccountId do Asset segue o AccountId do Contract ao qual ele pertence
                 mapa_contrato_conta = dict(
                     zip(df_contract[campo_contract], df_contract["AccountId"])
                 )
@@ -581,7 +573,6 @@ def processar_planilha():
         df_asset["AccountId"] = df_asset["AccountId"].astype(str)
         df_asset = df_asset[["AccountId"] + [c for c in df_asset.columns if c != "AccountId"]]
 
-        # Novas regras de campos (antes da formatação de datas)
         aplicar_regras_de_campos(df_asset, "Asset", avisos)
 
         for col in df_asset.columns:

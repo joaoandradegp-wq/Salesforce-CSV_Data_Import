@@ -1,1 +1,0 @@
-pyinstaller --onefile --noconsole --icon=AUX-SOQL_Generator.ico AUX-SOQL_Generator.py
