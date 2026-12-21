@@ -71,17 +71,17 @@
     <tr>
       <td><strong>Salesforce Data Import</strong></td>
       <td>Preparação de dados de Account, Contract e Asset para PF e PJ</td>
-      <td><a href="README_DataImport.md">README_DataImport</a></td>
+      <td><a href="README_DataImport.md">Ver</a></td>
     </tr>
     <tr>
       <td><strong>SOQL Generator</strong></td>
       <td>Geração de consultas SOQL por múltiplos IDs ou valores</td>
-      <td><a href="README_SOQLGenerator.md">README_SOQLGenerator</a></td>
+      <td><a href="README_SOQLGenerator.md">Ver</a></td>
     </tr>
     <tr>
       <td><strong>Update Contract Database</strong></td>
       <td>Preparação de dados para atualização de Contracts</td>
-      <td><a href="README_UpdateContract.md">README_UpdateContract</a></td>
+      <td><a href="README_UpdateContract.md">Ver</a></td>
     </tr>
   </tbody>
 </table>
