@@ -64,7 +64,7 @@
     <tr>
       <th>Ferramenta</th>
       <th>Descrição</th>
-      <th>Documentação</th>
+      <th>.md</th>
     </tr>
   </thead>
 <tbody>
