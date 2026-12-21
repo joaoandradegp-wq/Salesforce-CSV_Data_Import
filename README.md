@@ -59,32 +59,11 @@
 
 <h2>📚 Documentação</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>Ferramenta</th>
-      <th>Descrição</th>
-      <th>Documentação</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Salesforce Data Import</strong></td>
-      <td>Preparação de dados de Account, Contract e Asset para PF e PJ</td>
-      <td><a href="README_DataImport.md">README_DataImport</a></td>
-    </tr>
-    <tr>
-      <td><strong>SOQL Generator</strong></td>
-      <td>Geração de consultas SOQL por múltiplos IDs ou valores</td>
-      <td><a href="README_SOQLGenerator.md">README_SOQLGenerator</a></td>
-    </tr>
-    <tr>
-      <td><strong>Update Contract Database</strong></td>
-      <td>Preparação de dados para atualização de Contracts</td>
-      <td><a href="README_UpdateContract.md">README_UpdateContract</a></td>
-    </tr>
-  </tbody>
-</table>
+<ul>
+  <li><a href="README_DataImport.md"><strong>Salesforce Data Import</strong></a></li>
+  <li><a href="README_SOQLGenerator.md"><strong>SOQL Generator</strong></a></li>
+  <li><a href="README_UpdateContract.md"><strong>Update Contract Database</strong></a></li>
+</ul>
 
 ---
 
