@@ -1,8 +1,8 @@
-<p><a href="README.md">⬅️ Voltar ao README principal</a></p>
+<p><a href="README.md">⬅️ <b>VOLTAR</b></a></p>
 
-<h1>📊 Data Import PF/PJ</h1>
+<h1>📊 Salesforce Data Import PF/PJ</h1>
 
-<p>Ferramenta desktop para preparação de dados de importação no Salesforce (Account, Contract e Asset), com módulos para Pessoa Física (PF) e Pessoa Jurídica (PJ). <a href="https://github.com/joaoandradegp-wq/Salesforce-CSV_Data_Import/releases/download/2.0/SF-DataImport.exe">Baixar versão 2.0</a></p>
+<p>Ferramenta desktop para preparação de dados de importação no Salesforce (Account, Contract e Asset), com módulos para Pessoa Física (PF) e Pessoa Jurídica (PJ).</p>
 
 ---
 
